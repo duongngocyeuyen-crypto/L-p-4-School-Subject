@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>English Review: School Subjects, Rooms, Activities & Personal Info</title>
+<style>
+  :root {
+    --primary: #1B4F72;
+    --primary-light: #EBF5FB;
+    --secondary: #148F77;
+    --secondary-light: #E8F8F5;
+    --accent: #E67E22;
+    --accent-light: #FEF5E7;
+    --purple: #6C3483;
+    --purple-light: #F5EEF8;
+    --danger: #C0392B;
+    --danger-light: #FDEDEC;
+    --success: #1E8449;
+    --success-light: #EAFAF1;
+    --bg: #F4F7F6;
+    --card: #FFFFFF;
+    --text: #2C3E50;
+    --border: #D5DBDB;
+  }
+  * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+  body { margin: 0; padding: 0; background-color: var(--bg); color: var(--text); }
+
+  /* Header */
+  header {
+    background: linear-gradient(135deg, #1B4F72, #148F77);
+    color: white;
+    padding: 18px 20px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.12);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  header h1 { margin: 0 0 6px 0; font-size: 1.4rem; letter-spacing: 0.4px; }
+  header p { margin: 0; font-size: 0.9rem; opacity: 0.92; }
+
+  /* Navigation Tabs */
+  .nav-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    background: white;
+    padding: 12px 10px;
+    border-bottom: 2px solid var(--border);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+  }
+  .tab-btn {
+    padding: 10px 14px;
+    border: 2px solid var(--border);
+    background: #F8F9F9;
+    color: var(--text);
+    border-radius: 25px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .tab-btn:hover { background: var(--primary-light); border-color: var(--primary); }
+  .tab-btn.active {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    box-shadow: 0 3px 8px rgba(27,79,114,0.25);
+  }
+
+  /* Main Container */
+  .container {
+    max-width: 1000px;
+    margin: 22px auto;
+    padding: 0 16px 50px 16px;
+  }
+  .section { display: none; animation: fadeIn 0.3s ease; }
+  .section.active { display: block; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+    border: 1px solid #EAECEE;
+  }
+  .section-title {
+    margin-top: 0;
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary-light);
+    padding-bottom: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  /* Buttons */
+  .btn {
+    padding: 9px 18px;
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: 0.2s;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-primary:hover { background: #154360; }
+  .btn-success { background: var(--secondary); color: white; }
+  .btn-success:hover { background: #117864; }
+  .btn-warning { background: var(--accent); color: white; }
+  .btn-warning:hover { background: #D35400; }
+  .btn-outline { background: white; border: 2px solid var(--primary); color: var(--primary); }
+  .btn-outline:hover { background: var(--primary-light); }
+  .btn-sm { padding: 6px 12px; font-size: 0.85rem; }
+
+  /* Audio Button */
+  .audio-btn {
+    background: var(--secondary-light);
+    color: var(--secondary);
+    border: 1.5px solid var(--secondary);
+    border-radius: 20px;
+    padding: 5px 12px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    transition: 0.2s;
+  }
+  .audio-btn:hover { background: var(--secondary); color: white; }
+  .audio-btn:active { transform: scale(0.96); }
+
+  /* Section 1: Vocabulary Grid */
+  .vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+    gap: 14px;
+  }
+  .vocab-card {
+    background: white;
+    border: 2px solid #E5E8E8;
+    border-radius: 12px;
+    padding: 13px;
+    text-align: center;
+    transition: 0.2s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .vocab-card:hover {
+    border-color: var(--secondary);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 14px rgba(0,0,0,0.08);
+  }
+  .vocab-svg {
+    width: 88px;
+    height: 88px;
+    margin-bottom: 8px;
+    background: #F8FBFD;
+    border-radius: 12px;
+    padding: 6px;
+    border: 1px solid #EBF5FB;
+  }
+  .vocab-en { font-size: 1.08rem; font-weight: 700; color: var(--primary); margin: 4px 0 2px 0; }
+  .vocab-ipa { font-size: 0.82rem; color: #7F8C8D; margin-bottom: 4px; }
+  .vocab-vi { font-size: 0.9rem; color: #34495E; font-weight: 500; margin-bottom: 9px; }
+
+  /* Days strip */
+  .days-strip {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .day-chip {
+    background: var(--purple-light);
+    color: var(--purple);
+    border: 1.5px solid #BB8FCE;
+    border-radius: 20px;
+    padding: 6px 13px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .day-chip:hover { background: var(--purple); color: white; }
+
+  /* Personal QA Grid */
+  .personal-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+    gap: 12px;
+  }
+  .p-card {
+    border: 1.5px solid #D6EAF8;
+    border-radius: 12px;
+    padding: 13px;
+    background: #F8FBFD;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .p-svg {
+    width: 68px;
+    height: 68px;
+    background: white;
+    border-radius: 10px;
+    padding: 6px;
+    border: 1px solid #AED6F1;
+    flex-shrink: 0;
+  }
+
+  /* Section 2: Picture Quiz */
+  .quiz-item {
+    border: 1.5px solid #E5E8E8;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 16px;
+    background: #FCFDFD;
+  }
+  .quiz-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+    margin-bottom: 12px;
+  }
+  .quiz-illus {
+    width: 105px;
+    height: 105px;
+    background: white;
+    border: 2px solid #D6EAF8;
+    border-radius: 12px;
+    padding: 8px;
+    flex-shrink: 0;
+  }
+  .quiz-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .opt-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1.5px solid #D5DBDB;
+    border-radius: 8px;
+    background: white;
+    cursor: pointer;
+    font-weight: 500;
+    transition: 0.15s;
+  }
+  .opt-label:hover { background: var(--primary-light); border-color: var(--primary); }
+  .opt-label.correct-ans { background: var(--success-light) !important; border-color: var(--success) !important; color: var(--success); font-weight: 700; }
+  .opt-label.wrong-ans { background: var(--danger-light) !important; border-color: var(--danger) !important; color: var(--danger); }
+
+  /* Section 3: Writing Practice */
+  .write-row {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px;
+    border: 1.5px solid #E5E8E8;
+    border-radius: 12px;
+    margin-bottom: 14px;
+    background: #FCFDFD;
+    flex-wrap: wrap;
+  }
+  .write-img {
+    width: 84px;
+    height: 84px;
+    background: white;
+    border: 1.5px solid #D6EAF8;
+    border-radius: 10px;
+    padding: 6px;
+    flex-shrink: 0;
+  }
+  .write-body { flex: 1; min-width: 240px; }
+  .write-input {
+    width: 100%;
+    max-width: 480px;
+    padding: 10px 12px;
+    border: 2px solid #BDC3C7;
+    border-radius: 8px;
+    font-size: 1rem;
+    margin-top: 6px;
+    outline: none;
+  }
+  .write-input:focus { border-color: var(--primary); }
+  .write-input.is-correct { border-color: var(--success); background: var(--success-light); color: var(--success); font-weight: 600; }
+  .write-input.is-wrong { border-color: var(--danger); background: var(--danger-light); }
+  .feedback-text { font-size: 0.9rem; margin-top: 6px; font-weight: 600; }
+
+  /* Section 4: Speaking Practice */
+  .pattern-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .pattern-card {
+    background: var(--primary-light);
+    border-left: 5px solid var(--primary);
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    line-height: 1.52;
+  }
+  .speak-card {
+    border: 1.5px solid #D5DBDB;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 14px;
+    background: white;
+  }
+  .mic-status {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    background: #F2F4F4;
+    margin-top: 8px;
+  }
+  .pres-builder {
+    background: var(--accent-light);
+    border: 2px solid #F5B041;
+    border-radius: 12px;
+    padding: 18px;
+  }
+  .chk-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 8px;
+    margin: 10px 0 14px 0;
+  }
+  .chk-item {
+    background: white;
+    padding: 7px 10px;
+    border-radius: 8px;
+    border: 1px solid #FAD7A0;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+  .speech-script {
+    background: white;
+    border: 1.5px dashed var(--accent);
+    padding: 14px;
+    border-radius: 10px;
+    font-size: 1.04rem;
+    line-height: 1.6;
+    margin-top: 12px;
+    color: var(--primary);
+  }
+
+  /* Section 5: Streak Game */
+  .streak-hud {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background: linear-gradient(135deg, #1E8449, #148F77);
+    color: white;
+    padding: 14px;
+    border-radius: 12px;
+    margin-bottom: 18px;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .hud-stat { text-align: center; }
+  .hud-val { font-size: 1.7rem; font-weight: 800; }
+  .hud-lbl { font-size: 0.85rem; opacity: 0.9; text-transform: uppercase; }
+  .streak-arena {
+    text-align: center;
+    padding: 20px;
+    border: 2px solid #D5DBDB;
+    border-radius: 14px;
+    background: #FCFDFD;
+  }
+  .arena-svg {
+    width: 135px;
+    height: 135px;
+    margin: 0 auto 12px auto;
+    background: white;
+    border: 2px solid #AED6F1;
+    border-radius: 16px;
+    padding: 10px;
+  }
+  .arena-btns {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    max-width: 620px;
+    margin: 16px auto 0 auto;
+  }
+  .arena-choice {
+    padding: 14px;
+    font-size: 1rem;
+    font-weight: 700;
+    border: 2px solid var(--primary);
+    background: white;
+    color: var(--primary);
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.15s;
+  }
+  .arena-choice:hover { background: var(--primary); color: white; }
+
+  .score-banner {
+    padding: 12px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    margin-top: 14px;
+    display: none;
+  }
+
+  @media (max-width: 600px) {
+    .arena-btns { grid-template-columns: 1fr; }
+    .tab-btn { font-size: 0.82rem; padding: 8px 11px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>📚 ENGLISH REVIEW: SCHOOL SUBJECTS, ROOMS, ACTIVITIES & PERSONAL INFO</h1>
+  <p>Hỏi đáp Cá nhân (Quang Trung Primary School) • 12 Môn học, Phòng học, Hoạt động & Thứ trong tuần • Luyện Viết • Luyện Nói • Giữ chuỗi 🔥</p>
+</header>
+
+<nav class="nav-tabs">
+  <button class="tab-btn active" onclick="switchTab('tab-vocab', this)">1. Giao tiếp & Từ vựng Mở rộng</button>
+  <button class="tab-btn" onclick="switchTab('tab-quiz', this)">2. Trắc nghiệm Hình ảnh (18 câu)</button>
+  <button class="tab-btn" onclick="switchTab('tab-write', this)">3. Luyện Viết (20 câu)</button>
+  <button class="tab-btn" onclick="switchTab('tab-speak', this)">4. Luyện Nói & Thuyết trình</button>
+  <button class="tab-btn" onclick="switchTab('tab-streak', this)">5. Trò chơi Giữ Chuỗi 🔥</button>
+</nav>
+
+<div class="container">
+
+  <!-- ================= TAB 1: PERSONAL QA & EXPANDED VOCABULARY ================= -->
+  <div id="tab-vocab" class="section active">
+    <div class="card">
+      <h2 class="section-title">
+        <span>👋 Phần 1A: 12 Chủ đề Hỏi – Đáp Thông tin Cá nhân (Personal Questions)</span>
+        <button class="btn btn-primary btn-sm" onclick="playAllPersonal()">🔊 Đọc lần lượt 12 hội thoại</button>
+      </h2>
+      <p style="margin-top:0; color:#566573;">Bao gồm đầy đủ các câu hỏi giao tiếp về: <strong>Tên, Tuổi, Sức khỏe, Lớp, Trường Quang Trung Primary School, Sở thích, Việc có thể làm, Con vật yêu thích, Đồ ăn, Đồ uống, Gia đình và Bạn bè</strong>.</p>
+      <div class="personal-grid" id="personalGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">
+        <span>📖 Phần 1B: 12 Môn học (School Subjects) & Các thứ trong tuần</span>
+        <button class="btn btn-success btn-sm" onclick="playAllVocab(SUBJECTS_DATA)">🔊 Đọc 12 môn học</button>
+      </h2>
+      <div class="vocab-grid" id="vocabGrid"></div>
+      <div style="margin-top:18px; padding-top:14px; border-top:2px dashed #D5DBDB;">
+        <strong style="color:var(--purple);">📅 7 Thứ trong tuần (Days of the week – Bấm để nghe phát âm):</strong>
+        <div class="days-strip" id="daysStrip"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">
+        <span>🏫 Phần 1C: 7 Phòng học chức năng (School Rooms)</span>
+        <button class="btn btn-warning btn-sm" onclick="playAllVocab(ROOMS_DATA)">🔊 Đọc 7 phòng học</button>
+      </h2>
+      <p style="margin-top:0; color:#566573;">Dùng để hỏi – đáp địa điểm học các môn: <em>Where do you have Music/IT/Art/PE? – In the music room / computer room / art room / gym...</em></p>
+      <div class="vocab-grid" id="roomsGrid"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">
+        <span>🎯 Phần 1D: 8 Hoạt động trong từng môn học (Subject Activities & Reasons)</span>
+        <button class="btn btn-success btn-sm" onclick="playAllVocab(ACTIVITIES_DATA)">🔊 Đọc 8 hoạt động</button>
+      </h2>
+      <p style="margin-top:0; color:#566573;">Dùng để giải thích lý do thích môn học: <em>Why do you like English/Maths/Music? – Because I like to speak English / solve maths problems / sing songs...</em></p>
+      <div class="vocab-grid" id="activitiesGrid"></div>
+    </div>
+  </div>
+
+  <!-- ================= TAB 2: PICTURE QUIZ (18 QUESTIONS) ================= -->
+  <div id="tab-quiz" class="section">
+    <div class="card">
+      <h2 class="section-title">
+        <span>🖼️ Bài tập Trắc nghiệm Hình ảnh Tổng hợp (18 câu)</span>
+        <button class="btn btn-outline btn-sm" onclick="renderQuiz()">🔄 Đổi bộ câu hỏi mới</button>
+      </h2>
+      <p style="margin-top:0; color:#566573;">Quan sát hình minh họa, bấm nghe câu hỏi và chọn đáp án chính xác nhất về <strong>Môn học, Phòng học, Hoạt động môn học, Thứ trong tuần</strong> và <strong>Thông tin cá nhân</strong>.</p>
+      <div id="quizContainer"></div>
+      <div style="margin-top:16px; display:flex; gap:10px; flex-wrap:wrap;">
+        <button class="btn btn-primary" onclick="checkQuiz()">✅ Kiểm tra đáp án</button>
+        <button class="btn btn-outline" onclick="renderQuiz()">↺ Làm lại</button>
+      </div>
+      <div id="quizScoreBanner" class="score-banner"></div>
+    </div>
+  </div>
+
+  <!-- ================= TAB 3: WRITING PRACTICE (20 QUESTIONS) ================= -->
+  <div id="tab-write" class="section">
+    <div class="card">
+      <h2 class="section-title">
+        <span>✍️ Phần 3A: Nhìn hình & Nghe âm thanh – Viết từ vựng (10 câu)</span>
+        <button class="btn btn-outline btn-sm" onclick="renderWritingA()">🔄 Đổi từ khác</button>
+      </h2>
+      <p style="margin-top:0; color:#566573;">Nhìn hình minh họa (hoặc bấm nghe) và gõ chính xác tên <strong>Môn học, Phòng học</strong> hoặc <strong>Hoạt động môn học</strong> vào ô trống.</p>
+      <div id="writeAContainer"></div>
+      <button class="btn btn-primary" onclick="checkWritingA()">✅ Kiểm tra Phần 3A</button>
+      <div id="writeAScore" class="score-banner"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">
+        <span>📝 Phần 3B: Nhìn hình & Gợi ý – Viết câu hoàn chỉnh (10 câu)</span>
+      </h2>
+      <p style="margin-top:0; color:#566573;">Luyện viết câu trả lời đầy đủ cho các mẫu câu <strong>Môn học, Lịch học, Lý do thích môn học</strong> và <strong>Thông tin cá nhân (Quang Trung Primary School, sở thích, khả năng, gia đình, bạn bè...)</strong>.</p>
+      <div id="writeBContainer"></div>
+      <button class="btn btn-primary" onclick="checkWritingB()">✅ Kiểm tra Phần 3B</button>
+      <div id="writeBScore" class="score-banner"></div>
+    </div>
+  </div>
+
+  <!-- ================= TAB 4: SPEAKING & PRESENTATION ================= -->
+  <div id="tab-speak" class="section">
+    <div id="micNoticeBanner" style="background:#FEF9E7; border:1.5px solid #F4D03F; color:#7D6608; padding:12px 16px; border-radius:10px; margin-bottom:16px; font-size:0.92rem;"></div>
+
+    <div class="card">
+      <h2 class="section-title"><span>🗣️ Phần 4A: Luyện nói Mẫu câu Môn học & Giao tiếp Cá nhân</span></h2>
+      <div class="pattern-grid">
+        <div class="pattern-card">
+          <strong>Nhóm 1: Môn học, Phòng học & Hoạt động</strong><br>
+          • <strong>What's your favourite subject?</strong> → My favourite subject is [Maths].<br>
+          • <strong>What subject does she/he like?</strong> → She/He likes [Science].<br>
+          • <strong>Why do you like [Music]?</strong> → Because I like to [sing songs].<br>
+          • <strong>Where do you have [IT]?</strong> → In the [computer room].<br>
+          • <strong>When do you/does he have [English]?</strong> → On Mondays and Tuesdays.
+        </div>
+        <div class="pattern-card" style="background:var(--secondary-light); border-left-color:var(--secondary);">
+          <strong>Nhóm 2: Thông tin cá nhân mở rộng (12 chủ đề)</strong><br>
+          • <strong>School & Class:</strong> I'm in Class 5A at Quang Trung Primary School.<br>
+          • <strong>Hobbies & Ability:</strong> My hobby is reading. I can swim and ride a bike.<br>
+          • <strong>Pets, Food & Drink:</strong> I like dogs. My favourite food is chicken and my favourite drink is orange juice.<br>
+          • <strong>Family & Friends:</strong> There are four people in my family. My best friend is Lan.
+        </div>
+      </div>
+      <div id="speakingList"></div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title">
+        <span>💬 Phần 4B: Luyện phản xạ Hỏi – Đáp cùng máy (Không cần Micro)</span>
+        <button class="btn btn-outline btn-sm" onclick="nextRoleplayPrompt()">🔄 Đổi tình huống khác</button>
+      </h2>
+      <p style="margin-top:0; color:#566573;">Máy sẽ hỏi ngẫu nhiên một câu về <strong>Môn học, Phòng học, Hoạt động</strong> hoặc <strong>Thông tin cá nhân</strong>. Em hãy nói to câu trả lời rồi bấm xem đáp án chuẩn!</p>
+      <div style="display:flex; align-items:center; gap:18px; flex-wrap:wrap; background:#F8FBFD; border:2px solid #AED6F1; border-radius:12px; padding:16px;">
+        <div id="rpSvg" style="width:115px; height:115px; background:white; border:1.5px solid #D6EAF8; border-radius:12px; padding:8px; flex-shrink:0;"></div>
+        <div style="flex:1; min-width:240px;">
+          <div style="font-size:0.85rem; font-weight:700; color:var(--secondary); text-transform:uppercase;">Máy hỏi (Computer asks):</div>
+          <div id="rpQuestion" style="font-size:1.2rem; font-weight:700; color:var(--primary); margin:4px 0 10px 0;"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="audio-btn" id="rpListenQBtn">🔊 Nghe lại câu hỏi</button>
+            <button class="btn btn-primary btn-sm" onclick="revealRoleplayAnswer()">👀 Xem & Nghe câu trả lời chuẩn</button>
+          </div>
+          <div id="rpAnswerBox" style="display:none; margin-top:12px; padding:10px 14px; background:var(--success-light); border:1.5px solid var(--success); border-radius:8px; color:var(--success); font-weight:700;"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2 class="section-title"><span>🎤 Phần 4C: Tạo bài thuyết trình Giới thiệu bản thân & Môn học yêu thích</span></h2>
+      <div class="pres-builder">
+        <p style="margin-top:0;"><strong>Bước 1:</strong> Điền thông tin của em để tự động tạo bài giới thiệu tiếng Anh hoàn chỉnh:</p>
+        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(195px, 1fr)); gap:10px; margin-bottom:12px;">
+          <div>
+            <label style="display:block; font-size:0.85rem;"><strong>Tên (Name):</strong></label>
+            <input type="text" id="pNameIn" placeholder="Ví dụ: Bảo Ngọc" oninput="updateSpeechScript()" style="width:100%; padding:7px 10px; border-radius:6px; border:1.5px solid #F39C12;">
+          </div>
+          <div>
+            <label style="display:block; font-size:0.85rem;"><strong>Tuổi (Age):</strong></label>
+            <input type="text" id="pAgeIn" placeholder="Ví dụ: ten" oninput="updateSpeechScript()" style="width:100%; padding:7px 10px; border-radius:6px; border:1.5px solid #F39C12;">
+          </div>
+          <div>
+            <label style="display:block; font-size:0.85rem;"><strong>Lớp (Class):</strong></label>
+            <input type="text" id="pClassIn" placeholder="Ví dụ: 5A" oninput="updateSpeechScript()" style="width:100%; padding:7px 10px; border-radius:6px; border:1.5px solid #F39C12;">
+          </div>
+          <div>
+            <label style="display:block; font-size:0.85rem;"><strong>Sở thích (Hobby):</strong></label>
+            <input type="text" id="pHobbyIn" placeholder="Ví dụ: reading books" oninput="updateSpeechScript()" style="width:100%; padding:7px 10px; border-radius:6px; border:1.5px solid #F39C12;">
+          </div>
+          <div>
+            <label style="display:block; font-size:0.85rem;"><strong>Việc có thể làm (Can):</strong></label>
+            <input type="text" id="pCanIn" placeholder="Ví dụ: swim and sing" oninput="updateSpeechScript()" style="width:100%; padding:7px 10px; border-radius:6px; border:1.5px solid #F39C12;">
+          </div>
+          <div>
+            <label style="display:block; font-size:0.85rem;"><strong>Con vật yêu thích (Pet):</strong></label>
+            <input type="text" id="pPetIn" placeholder="Ví dụ: dogs and cats" oninput="updateSpeechScript()" style="width:100%; padding:7px 10px; border-radius:6px; border:1.5px solid #F39C12;">
+          </div>
+          <div>
+            <label style="display:block; font-size:0.85rem;"><strong>Đồ ăn & Đồ uống:</strong></label>
+            <input type="text" id="pFoodIn" placeholder="Ví dụ: chicken and milk" oninput="updateSpeechScript()" style="width:100%; padding:7px 10px; border-radius:6px; border:1.5px solid #F39C12;">
+          </div>
+          <div>
+            <label style="display:block; font-size:0.85rem;"><strong>Môn học yêu thích:</strong></label>
+            <select id="favSubjSelect" onchange="updateSpeechScript()" style="width:100%; padding:7px 10px; border-radius:6px; border:1.5px solid #F39C12; background:white;"></select>
+          </div>
+        </div>
+        <div style="font-weight:600; margin-bottom:4px;">Chọn các môn em có hôm nay (Today):</div>
+        <div class="chk-grid" id="speechCheckboxes"></div>
+        <p style="margin-bottom:4px;"><strong>Bước 2:</strong> Luyện đọc từng câu hoặc nghe máy đọc cả bài thuyết trình:</p>
+        <div class="speech-script" id="generatedSpeech"></div>
+        <div id="sentenceBySentenceBox" style="margin-top:10px; display:flex; flex-direction:column; gap:6px;"></div>
+        <div style="margin-top:12px; display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-success" onclick="speakGeneratedPresentation()">🔊 Nghe máy đọc cả bài</button>
+          <button class="btn btn-outline" onclick="speakGeneratedPresentationSlow()">🐢 Nghe đọc chậm để nhẩm theo</button>
+          <button class="btn btn-warning" onclick="recordPresentation()">🎙️ Thu âm bài nói (Nếu có mic)</button>
+        </div>
+        <div id="presMicStatus" class="mic-status" style="display:none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= TAB 5: STREAK GAME ================= -->
+  <div id="tab-streak" class="section">
+    <div class="card">
+      <h2 class="section-title"><span>🔥 Thử thách Giữ Chuỗi Tổng Hợp (Streak Challenge)</span></h2>
+      <p style="margin-top:0; color:#566573;">Chinh phục chuỗi câu hỏi đa dạng về <strong>Môn học, Phòng học, Hoạt động, Thứ trong tuần</strong> và <strong>12 chủ đề Thông tin cá nhân</strong>. Trả lời sai chuỗi sẽ quay về <strong>0</strong>!</p>
+      
+      <div class="streak-hud">
+        <div class="hud-stat">
+          <div class="hud-val" id="curStreak">0 🔥</div>
+          <div class="hud-lbl">Chuỗi hiện tại</div>
+        </div>
+        <div class="hud-stat">
+          <div class="hud-val" id="bestStreak">0 🏆</div>
+          <div class="hud-lbl">Kỷ lục cao nhất</div>
+        </div>
+        <div class="hud-stat">
+          <div class="hud-val" id="totalRight">0</div>
+          <div class="hud-lbl">Tổng câu đúng</div>
+        </div>
+      </div>
+
+      <div class="streak-arena">
+        <div id="streakBadge" style="font-weight:700; color:var(--accent); margin-bottom:8px; min-height:22px;">Sẵn sàng chinh phục chuỗi 15 câu chưa nào?</div>
+        <div class="arena-svg" id="arenaSvg"></div>
+        <div style="margin-bottom:8px;">
+          <button class="audio-btn" id="arenaAudioBtn">🔊 Nghe câu hỏi / từ vựng</button>
+        </div>
+        <div id="arenaPrompt" style="font-size:1.15rem; font-weight:700; color:var(--primary); margin:8px 0;"></div>
+        <div class="arena-btns" id="arenaChoices"></div>
+        <div id="arenaFeedback" style="margin-top:14px; font-weight:700; font-size:1.05rem; min-height:26px;"></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// ==================== 1. SVG ILLUSTRATIONS ====================
+const SVGS = {
+  // 12 Subjects
+  "Vietnamese": `<svg viewBox="0 0 100 100"><rect x="16" y="18" width="68" height="46" rx="6" fill="#DA251D" stroke="#922B21" stroke-width="2.5"/><polygon points="50,27 53,36 63,36 55,42 58,51 50,45 42,51 45,42 37,36 47,36" fill="#FFFF00"/><rect x="20" y="68" width="60" height="18" rx="4" fill="#FEF9E7" stroke="#B7950B" stroke-width="2"/><text x="50" y="81" text-anchor="middle" font-size="11" font-weight="bold" fill="#922B21">Tiếng Việt</text></svg>`,
+  "Maths": `<svg viewBox="0 0 100 100"><rect x="14" y="14" width="33" height="33" rx="6" fill="#3498DB"/><text x="30.5" y="37" text-anchor="middle" font-size="22" font-weight="bold" fill="white">+</text><rect x="53" y="14" width="33" height="33" rx="6" fill="#E74C3C"/><text x="69.5" y="37" text-anchor="middle" font-size="22" font-weight="bold" fill="white">−</text><rect x="14" y="53" width="33" height="33" rx="6" fill="#F39C12"/><text x="30.5" y="76" text-anchor="middle" font-size="20" font-weight="bold" fill="white">×</text><rect x="53" y="53" width="33" height="33" rx="6" fill="#2ECC71"/><text x="69.5" y="76" text-anchor="middle" font-size="20" font-weight="bold" fill="white">÷</text></svg>`,
+  "PE": `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="#FFFFFF" stroke="#2C3E50" stroke-width="3"/><polygon points="50,34 62,43 57,57 43,57 38,43" fill="#2C3E50"/><line x1="50" y1="34" x2="50" y2="17" stroke="#2C3E50" stroke-width="3"/><line x1="62" y1="43" x2="78" y2="37" stroke="#2C3E50" stroke-width="3"/><line x1="57" y1="57" x2="68" y2="73" stroke="#2C3E50" stroke-width="3"/><line x1="43" y1="57" x2="32" y2="73" stroke="#2C3E50" stroke-width="3"/><line x1="38" y1="43" x2="22" y2="37" stroke="#2C3E50" stroke-width="3"/></svg>`,
+  "Life skill": `<svg viewBox="0 0 100 100"><path d="M50 82 C20 62, 14 36, 32 24 C42 18, 50 28, 50 28 C50 28, 58 18, 68 24 C86 36, 80 62, 50 82 Z" fill="#EC7063" stroke="#922B21" stroke-width="3"/><circle cx="50" cy="46" r="10" fill="#F9E79F"/><path d="M36 66 Q50 56 64 66" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round"/></svg>`,
+  "Science": `<svg viewBox="0 0 100 100"><path d="M40 18 L60 18 L60 36 L78 76 C80 81, 76 86, 70 86 L30 86 C24 86, 20 81, 22 76 L40 36 Z" fill="#D4EFDF" stroke="#1E8449" stroke-width="3"/><path d="M27 66 L73 66 L77 76 C79 81, 75 85, 70 85 L30 85 C25 85, 21 81, 23 76 Z" fill="#2ECC71"/><rect x="36" y="14" width="28" height="5" rx="2" fill="#1E8449"/><circle cx="44" cy="54" r="4" fill="#27AE60"/><circle cx="56" cy="46" r="3" fill="#27AE60"/><circle cx="50" cy="75" r="4" fill="#FFFFFF"/></svg>`,
+  "Technology": `<svg viewBox="0 0 100 100"><rect x="26" y="30" width="48" height="44" rx="10" fill="#5DADE2" stroke="#1B4F72" stroke-width="3"/><line x1="50" y1="16" x2="50" y2="30" stroke="#1B4F72" stroke-width="3"/><circle cx="50" cy="14" r="5" fill="#E74C3C"/><circle cx="40" cy="48" r="5" fill="#FFFFFF"/><circle cx="60" cy="48" r="5" fill="#FFFFFF"/><circle cx="40" cy="48" r="2" fill="#1B4F72"/><circle cx="60" cy="48" r="2" fill="#1B4F72"/><rect x="38" y="60" width="24" height="5" rx="2" fill="#F4D03F"/></svg>`,
+  "History": `<svg viewBox="0 0 100 100"><rect x="24" y="20" width="52" height="60" rx="4" fill="#FDEBD0" stroke="#935116" stroke-width="3"/><rect x="18" y="16" width="64" height="10" rx="5" fill="#D35400" stroke="#7E5109" stroke-width="2.5"/><rect x="18" y="74" width="64" height="10" rx="5" fill="#D35400" stroke="#7E5109" stroke-width="2.5"/><line x1="34" y1="38" x2="66" y2="38" stroke="#935116" stroke-width="3"/><line x1="34" y1="50" x2="66" y2="50" stroke="#935116" stroke-width="3"/></svg>`,
+  "Geography": `<svg viewBox="0 0 100 100"><circle cx="50" cy="46" r="28" fill="#5DADE2" stroke="#1B4F72" stroke-width="3"/><path d="M36 32 Q46 28 50 38 Q56 44 44 52 Q34 48 36 32 Z" fill="#2ECC71"/><path d="M58 44 Q68 42 66 56 Q56 62 54 52 Z" fill="#2ECC71"/><line x1="50" y1="78" x2="50" y2="88" stroke="#7F8C8D" stroke-width="4"/><rect x="32" y="86" width="36" height="6" rx="3" fill="#566573"/></svg>`,
+  "English": `<svg viewBox="0 0 100 100"><rect x="14" y="22" width="72" height="56" rx="10" fill="#2E86C1" stroke="#1B4F72" stroke-width="3"/><text x="50" y="55" text-anchor="middle" font-size="24" font-weight="bold" fill="#FFFFFF">A B C</text><text x="50" y="71" text-anchor="middle" font-size="10" font-weight="bold" fill="#AED6F1">ENGLISH</text></svg>`,
+  "Music": `<svg viewBox="0 0 100 100"><circle cx="34" cy="70" r="11" fill="#8E44AD"/><circle cx="68" cy="64" r="11" fill="#8E44AD"/><polyline points="43,70 43,24 77,18 77,64" fill="none" stroke="#8E44AD" stroke-width="6" stroke-linejoin="round"/><line x1="43" y1="34" x2="77" y2="28" stroke="#8E44AD" stroke-width="5"/></svg>`,
+  "Art": `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="54" rx="38" ry="26" fill="#FDFEFE" stroke="#7F8C8D" stroke-width="3"/><circle cx="32" cy="46" r="6" fill="#E74C3C"/><circle cx="48" cy="40" r="6" fill="#F1C40F"/><circle cx="65" cy="45" r="6" fill="#2ECC71"/><circle cx="68" cy="60" r="6" fill="#3498DB"/><line x1="20" y1="84" x2="78" y2="20" stroke="#E67E22" stroke-width="4" stroke-linecap="round"/></svg>`,
+  "IT": `<svg viewBox="0 0 100 100"><rect x="16" y="20" width="68" height="46" rx="5" fill="#2C3E50" stroke="#1B2631" stroke-width="3"/><rect x="22" y="26" width="56" height="34" fill="#5DADE2"/><text x="50" y="48" text-anchor="middle" font-size="16" font-weight="bold" fill="#FFFFFF">&lt;IT/&gt;</text><rect x="42" y="66" width="16" height="10" fill="#7F8C8D"/><rect x="28" y="76" width="44" height="6" rx="3" fill="#566573"/></svg>`,
+
+  // 7 School Rooms
+  "classroom": `<svg viewBox="0 0 100 100"><rect x="14" y="20" width="72" height="42" rx="4" fill="#1E8449" stroke="#7E5109" stroke-width="4"/><rect x="24" y="70" width="52" height="14" rx="2" fill="#D35400"/><text x="50" y="45" text-anchor="middle" font-size="12" font-weight="bold" fill="white">CLASS</text></svg>`,
+  "music room": `<svg viewBox="0 0 100 100"><rect x="16" y="20" width="68" height="60" rx="10" fill="#F5EEF8" stroke="#8E44AD" stroke-width="3"/><circle cx="42" cy="62" r="9" fill="#8E44AD"/><polyline points="49,62 49,30 68,26 68,54" fill="none" stroke="#8E44AD" stroke-width="5"/></svg>`,
+  "art room": `<svg viewBox="0 0 100 100"><polygon points="50,16 26,84 34,84 50,36 66,84 74,84" fill="#935116"/><rect x="26" y="26" width="48" height="36" fill="#FFFFFF" stroke="#E67E22" stroke-width="3"/><circle cx="44" cy="44" r="8" fill="#F1C40F"/><polygon points="34,56 50,42 66,56" fill="#2ECC71"/></svg>`,
+  "computer room": `<svg viewBox="0 0 100 100"><rect x="14" y="24" width="32" height="24" rx="3" fill="#3498DB" stroke="#1B4F72" stroke-width="2.5"/><rect x="54" y="24" width="32" height="24" rx="3" fill="#3498DB" stroke="#1B4F72" stroke-width="2.5"/><rect x="10" y="54" width="80" height="8" rx="2" fill="#7E5109"/><rect x="24" y="62" width="12" height="18" fill="#95A5A6"/><rect x="64" y="62" width="12" height="18" fill="#95A5A6"/></svg>`,
+  "library": `<svg viewBox="0 0 100 100"><rect x="18" y="16" width="64" height="68" rx="4" fill="#FDEBD0" stroke="#7E5109" stroke-width="3"/><line x1="18" y1="38" x2="82" y2="38" stroke="#7E5109" stroke-width="3"/><line x1="18" y1="60" x2="82" y2="60" stroke="#7E5109" stroke-width="3"/><rect x="24" y="20" width="8" height="16" fill="#E74C3C"/><rect x="34" y="20" width="8" height="16" fill="#3498DB"/><rect x="44" y="20" width="8" height="16" fill="#2ECC71"/><rect x="26" y="42" width="10" height="16" fill="#9B59B6"/><rect x="38" y="42" width="10" height="16" fill="#F39C12"/></svg>`,
+  "gym": `<svg viewBox="0 0 100 100"><polygon points="50,16 14,42 86,42" fill="#2874A6"/><rect x="20" y="42" width="60" height="42" fill="#EBF5FB" stroke="#1B4F72" stroke-width="3"/><circle cx="50" cy="62" r="12" fill="#E67E22" stroke="#7E5109" stroke-width="2"/></svg>`,
+  "playground": `<svg viewBox="0 0 100 100"><rect x="12" y="72" width="76" height="14" rx="4" fill="#2ECC71"/><polygon points="26,72 44,32 76,72" fill="none" stroke="#E74C3C" stroke-width="5" stroke-linejoin="round"/><circle cx="72" cy="24" r="9" fill="#F4D03F"/></svg>`,
+
+  // 8 Subject Activities
+  "sing songs": `<svg viewBox="0 0 100 100"><rect x="44" y="44" width="12" height="34" rx="5" fill="#5D6D7E"/><circle cx="50" cy="34" r="14" fill="#BDC3C7" stroke="#2C3E50" stroke-width="3"/><text x="74" y="34" font-size="18" fill="#8E44AD">♪</text><text x="24" y="28" font-size="16" fill="#E74C3C">♫</text></svg>`,
+  "draw pictures": `<svg viewBox="0 0 100 100"><rect x="20" y="20" width="60" height="60" rx="6" fill="#FFFFFF" stroke="#2874A6" stroke-width="3"/><circle cx="38" cy="38" r="7" fill="#F4D03F"/><polygon points="26,72 46,48 62,72" fill="#2ECC71"/><polygon points="48,72 64,54 76,72" fill="#27AE60"/></svg>`,
+  "solve maths problems": `<svg viewBox="0 0 100 100"><rect x="16" y="22" width="68" height="56" rx="8" fill="#EBF5FB" stroke="#1B4F72" stroke-width="3"/><text x="50" y="47" text-anchor="middle" font-size="16" font-weight="bold" fill="#1B4F72">12 + 8 = ?</text><text x="50" y="68" text-anchor="middle" font-size="16" font-weight="bold" fill="#1E8449">= 20 ✓</text></svg>`,
+  "do experiments": `<svg viewBox="0 0 100 100"><rect x="28" y="20" width="14" height="52" rx="7" fill="#D6EAF8" stroke="#2874A6" stroke-width="2.5"/><rect x="58" y="20" width="14" height="52" rx="7" fill="#FADBD8" stroke="#C0392B" stroke-width="2.5"/><circle cx="35" cy="14" r="3" fill="#3498DB"/><circle cx="65" cy="12" r="4" fill="#E74C3C"/></svg>`,
+  "read stories": `<svg viewBox="0 0 100 100"><path d="M50 28 C34 20, 16 24, 16 24 L16 74 C16 74, 34 70, 50 78 C66 70, 84 74, 84 74 L84 24 C84 24, 66 20, 50 28 Z" fill="#FEF9E7" stroke="#B7950B" stroke-width="3"/><line x1="50" y1="28" x2="50" y2="78" stroke="#B7950B" stroke-width="2.5"/></svg>`,
+  "speak English": `<svg viewBox="0 0 100 100"><rect x="14" y="20" width="52" height="34" rx="10" fill="#3498DB"/><polygon points="26,54 36,54 24,66" fill="#3498DB"/><text x="40" y="42" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Hello!</text><rect x="38" y="48" width="48" height="30" rx="10" fill="#2ECC71"/><text x="62" y="67" text-anchor="middle" font-size="13" font-weight="bold" fill="white">Hi!</text></svg>`,
+  "use computers": `<svg viewBox="0 0 100 100"><rect x="18" y="18" width="64" height="44" rx="5" fill="#2C3E50"/><rect x="24" y="24" width="52" height="32" fill="#85C1E9"/><polygon points="12,78 88,78 78,66 22,66" fill="#BDC3C7" stroke="#566573" stroke-width="2"/></svg>`,
+  "play sports": `<svg viewBox="0 0 100 100"><circle cx="36" cy="46" r="18" fill="#E67E22" stroke="#7E5109" stroke-width="2.5"/><circle cx="68" cy="60" r="15" fill="#FFFFFF" stroke="#2C3E50" stroke-width="2.5"/><polygon points="68,52 74,57 71,64 65,64 62,57" fill="#2C3E50"/></svg>`,
+
+  // Personal Info Icons (12 topics)
+  "p_name": `<svg viewBox="0 0 100 100"><rect x="14" y="24" width="72" height="52" rx="8" fill="#EBF5FB" stroke="#2874A6" stroke-width="3"/><circle cx="34" cy="48" r="10" fill="#F5B041"/><path d="M22 68 C22 58, 46 58, 46 68" fill="#2E86C1"/><line x1="52" y1="42" x2="76" y2="42" stroke="#1B4F72" stroke-width="3.5"/></svg>`,
+  "p_age": `<svg viewBox="0 0 100 100"><rect x="20" y="48" width="60" height="34" rx="6" fill="#F1948A" stroke="#922B21" stroke-width="3"/><line x1="36" y1="28" x2="36" y2="48" stroke="#F4D03F" stroke-width="4"/><line x1="50" y1="24" x2="50" y2="48" stroke="#3498DB" stroke-width="4"/><line x1="64" y1="28" x2="64" y2="48" stroke="#2ECC71" stroke-width="4"/></svg>`,
+  "p_health": `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="#F9E79F" stroke="#B7950B" stroke-width="3"/><circle cx="38" cy="42" r="4.5" fill="#2C3E50"/><circle cx="62" cy="42" r="4.5" fill="#2C3E50"/><path d="M34 56 Q50 74 66 56" fill="none" stroke="#1E8449" stroke-width="4.5" stroke-linecap="round"/></svg>`,
+  "p_class": `<svg viewBox="0 0 100 100"><rect x="14" y="20" width="72" height="54" rx="6" fill="#1E8449" stroke="#7E5109" stroke-width="4"/><text x="50" y="55" text-anchor="middle" font-size="22" font-weight="bold" fill="#FFFFFF">5A</text></svg>`,
+  "p_school": `<svg viewBox="0 0 100 100"><polygon points="50,14 14,38 86,38" fill="#E74C3C" stroke="#78281F" stroke-width="2.5"/><rect x="20" y="38" width="60" height="46" fill="#FDEBD0" stroke="#7E5109" stroke-width="3"/><rect x="42" y="60" width="16" height="24" fill="#8E44AD"/></svg>`,
+  "p_hobby": `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="32" fill="#FADBD8" stroke="#C0392B" stroke-width="3"/><path d="M50 68 C30 54, 28 38, 40 32 C46 29, 50 35, 50 35 C50 35, 54 29, 60 32 C72 38, 70 54, 50 68 Z" fill="#E74C3C"/></svg>`,
+  "p_can": `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="#EAFAF1" stroke="#1E8449" stroke-width="3"/><polyline points="32,52 45,65 70,36" fill="none" stroke="#1E8449" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  "p_pet": `<svg viewBox="0 0 100 100"><circle cx="50" cy="54" r="24" fill="#F5B041" stroke="#7E5109" stroke-width="3"/><ellipse cx="28" cy="44" rx="8" ry="15" fill="#935116"/><ellipse cx="72" cy="44" rx="8" ry="15" fill="#935116"/><circle cx="42" cy="50" r="3" fill="#2C3E50"/><circle cx="58" cy="50" r="3" fill="#2C3E50"/><circle cx="50" cy="58" r="4" fill="#2C3E50"/></svg>`,
+  "p_food": `<svg viewBox="0 0 100 100"><path d="M24 44 C24 24, 76 24, 76 44 Z" fill="#F5B041" stroke="#7E5109" stroke-width="2.5"/><rect x="20" y="46" width="60" height="8" rx="4" fill="#2ECC71"/><rect x="20" y="56" width="60" height="10" rx="4" fill="#922B21"/><rect x="24" y="68" width="52" height="10" rx="5" fill="#F5B041" stroke="#7E5109" stroke-width="2.5"/></svg>`,
+  "p_drink": `<svg viewBox="0 0 100 100"><polygon points="32,32 68,32 62,82 38,82" fill="#F39C12" stroke="#935116" stroke-width="3"/><polyline points="54,32 62,14 74,14" fill="none" stroke="#E74C3C" stroke-width="4" stroke-linecap="round"/></svg>`,
+  "p_family": `<svg viewBox="0 0 100 100"><circle cx="32" cy="36" r="10" fill="#3498DB"/><rect x="22" y="48" width="20" height="30" rx="5" fill="#2874A6"/><circle cx="68" cy="36" r="10" fill="#EC7063"/><rect x="58" y="48" width="20" height="30" rx="5" fill="#C0392B"/><circle cx="50" cy="50" r="8" fill="#F4D03F"/><rect x="42" y="60" width="16" height="20" rx="4" fill="#F39C12"/></svg>`,
+  "p_friend": `<svg viewBox="0 0 100 100"><circle cx="36" cy="38" r="12" fill="#FAD7A0" stroke="#7E5109" stroke-width="2.5"/><path d="M20 76 C20 58, 52 58, 52 76" fill="#2ECC71"/><circle cx="64" cy="38" r="12" fill="#FAD7A0" stroke="#7E5109" stroke-width="2.5"/><path d="M48 76 C48 58, 80 58, 80 76" fill="#3498DB"/></svg>`
+};
+
+// ==================== 2. DATA SETS ====================
+const PERSONAL_QA = [
+  { topic: "1. Tên (Name)", img: "p_name", q: "What's your name?", a: "My name is Linh.", vi: "Tên bạn là gì? – Tên mình là Linh." },
+  { topic: "2. Tuổi (Age)", img: "p_age", q: "How old are you?", a: "I'm ten years old.", vi: "Bạn bao nhiêu tuổi? – Mình 10 tuổi." },
+  { topic: "3. Sức khỏe (Health)", img: "p_health", q: "How are you today?", a: "I'm fine, thank you.", vi: "Hôm nay bạn khỏe không? – Mình khỏe, cảm ơn bạn." },
+  { topic: "4. Lớp học (Class)", img: "p_class", q: "What class are you in?", a: "I'm in Class 5A.", vi: "Bạn học lớp nào? – Mình học lớp 5A." },
+  { topic: "5. Trường học (School)", img: "p_school", q: "What's the name of your school?", a: "It's Quang Trung Primary School.", vi: "Tên trường của bạn là gì? – Trường Tiểu học Quang Trung." },
+  { topic: "6. Sở thích (Hobby)", img: "p_hobby", q: "What's your hobby?", a: "My hobby is reading comic books.", vi: "Sở thích của bạn là gì? – Đọc truyện tranh." },
+  { topic: "7. Việc có thể làm (Ability)", img: "p_can", q: "What can you do?", a: "I can swim and ride a bike.", vi: "Bạn có thể làm gì? – Mình biết bơi và đi xe đạp." },
+  { topic: "8. Con vật yêu thích (Pets)", img: "p_pet", q: "What's your favourite animal?", a: "My favourite animal is a dog.", vi: "Con vật yêu thích của bạn là gì? – Con chó." },
+  { topic: "9. Đồ ăn yêu thích (Food)", img: "p_food", q: "What's your favourite food?", a: "My favourite food is chicken.", vi: "Món ăn yêu thích của bạn là gì? – Thịt gà." },
+  { topic: "10. Đồ uống yêu thích (Drink)", img: "p_drink", q: "What's your favourite drink?", a: "My favourite drink is orange juice.", vi: "Đồ uống yêu thích của bạn là gì? – Nước cam." },
+  { topic: "11. Gia đình (Family)", img: "p_family", q: "How many people are there in your family?", a: "There are four people in my family.", vi: "Gia đình bạn có mấy người? – Có 4 người." },
+  { topic: "12. Bạn bè (Friends)", img: "p_friend", q: "Who is your best friend?", a: "My best friend is Nam. He is very friendly.", vi: "Bạn thân của bạn là ai? – Là Nam, bạn ấy rất thân thiện." }
+];
+
+const SUBJECTS_DATA = [
+  { word: "Vietnamese", ipa: "/ˌvjet.nəˈmiːz/", vi: "Môn Tiếng Việt" },
+  { word: "Maths", ipa: "/mæθs/", vi: "Môn Toán" },
+  { word: "PE", ipa: "/ˌpiː ˈiː/", vi: "Thể dục" },
+  { word: "Life skill", ipa: "/ˈlaɪf skɪl/", vi: "Kỹ năng sống (KNS)" },
+  { word: "Science", ipa: "/ˈsaɪ.əns/", vi: "Môn Khoa học" },
+  { word: "Technology", ipa: "/tekˈnɒl.ə.dʒi/", vi: "Môn Công nghệ" },
+  { word: "History", ipa: "/ˈhɪs.tər.i/", vi: "Môn Lịch sử" },
+  { word: "Geography", ipa: "/dʒiˈɒɡ.rə.fi/", vi: "Môn Địa lý" },
+  { word: "English", ipa: "/ˈɪŋ.ɡlɪʃ/", vi: "Môn Tiếng Anh" },
+  { word: "Music", ipa: "/ˈmjuː.zɪk/", vi: "Môn Âm nhạc" },
+  { word: "Art", ipa: "/ɑːt/", vi: "Môn Mỹ thuật" },
+  { word: "IT", ipa: "/ˌaɪ ˈtiː/", vi: "Môn Tin học" }
+];
+
+const DAYS_LIST = ["Mondays", "Tuesdays", "Wednesdays", "Thursdays", "Fridays", "Saturdays", "Sundays"];
+
+const ROOMS_DATA = [
+  { word: "classroom", ipa: "/ˈklɑːs.ruːm/", vi: "lớp học" },
+  { word: "music room", ipa: "/ˈmjuː.zɪk ruːm/", vi: "phòng âm nhạc" },
+  { word: "art room", ipa: "/ˈɑːt ruːm/", vi: "phòng mỹ thuật" },
+  { word: "computer room", ipa: "/kəmˈpjuː.tə ruːm/", vi: "phòng tin học" },
+  { word: "library", ipa: "/ˈlaɪ.brər.i/", vi: "thư viện" },
+  { word: "gym", ipa: "/dʒɪm/", vi: "nhà thể chất" },
+  { word: "playground", ipa: "/ˈpleɪ.ɡraʊnd/", vi: "sân chơi" }
+];
+
+const ACTIVITIES_DATA = [
+  { word: "sing songs", ipa: "/sɪŋ sɒŋz/", vi: "hát các bài hát (Music)" },
+  { word: "draw pictures", ipa: "/drɔː ˈpɪk.tʃəz/", vi: "vẽ tranh (Art)" },
+  { word: "solve maths problems", ipa: "/sɒlv mæθs ˈprɒb.ləmz/", vi: "giải toán (Maths)" },
+  { word: "do experiments", ipa: "/duː ɪkˈsper.ɪ.mənts/", vi: "làm thí nghiệm (Science)" },
+  { word: "read stories", ipa: "/riːd ˈstɔː.riz/", vi: "đọc truyện (Vietnamese)" },
+  { word: "speak English", ipa: "/spiːk ˈɪŋ.ɡlɪʃ/", vi: "nói tiếng Anh (English)" },
+  { word: "use computers", ipa: "/juːz kəmˈpjuː.təz/", vi: "sử dụng máy tính (IT)" },
+  { word: "play sports", ipa: "/pleɪ spɔːts/", vi: "chơi thể thao (PE)" }
+];
+
+// ==================== 3. AUDIO ENGINE ====================
+function speakText(text, rate = 0.92) {
+  if (!('speechSynthesis' in window)) return;
+  window.speechSynthesis.cancel();
+  const clean = text.replace(/PE/g, "P E").replace(/IT/g, "I T");
+  const utter = new SpeechSynthesisUtterance(clean);
+  utter.lang = 'en-US';
+  utter.rate = rate;
+  const voices = window.speechSynthesis.getVoices();
+  const enVoice = voices.find(v => v.lang.includes('en-US') && (v.name.includes('Google') || v.name.includes('Natural') || v.name.includes('Samantha'))) || voices.find(v => v.lang.includes('en'));
+  if (enVoice) utter.voice = enVoice;
+  window.speechSynthesis.speak(utter);
+}
+
+let playAllTimer = null;
+function playAllVocab(list) {
+  window.speechSynthesis.cancel();
+  if (playAllTimer) clearInterval(playAllTimer);
+  let i = 0;
+  speakText(list[0].word);
+  i++;
+  playAllTimer = setInterval(() => {
+    if (i >= list.length) {
+      clearInterval(playAllTimer);
+      return;
+    }
+    speakText(list[i].word);
+    i++;
+  }, 1600);
+}
+
+function playAllPersonal() {
+  window.speechSynthesis.cancel();
+  if (playAllTimer) clearInterval(playAllTimer);
+  let i = 0;
+  speakText(`${PERSONAL_QA[0].q} ${PERSONAL_QA[0].a}`);
+  i++;
+  playAllTimer = setInterval(() => {
+    if (i >= PERSONAL_QA.length) {
+      clearInterval(playAllTimer);
+      return;
+    }
+    speakText(`${PERSONAL_QA[i].q} ${PERSONAL_QA[i].a}`);
+    i++;
+  }, 3500);
+}
+
+// ==================== 4. TAB NAVIGATION ====================
+function switchTab(tabId, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(tabId).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ==================== 5. RENDER VOCABULARY & PERSONAL QA ====================
+function renderAllLists() {
+  document.getElementById('personalGrid').innerHTML = PERSONAL_QA.map(item => `
+    <div class="p-card">
+      <div class="p-svg">${SVGS[item.img]}</div>
+      <div style="flex:1;">
+        <div style="font-size:0.78rem; font-weight:700; color:var(--secondary); text-transform:uppercase;">${item.topic}</div>
+        <div style="font-weight:700; color:var(--primary); font-size:0.98rem; margin:2px 0;">Q: ${item.q}</div>
+        <div style="font-weight:600; color:#1E8449; font-size:0.93rem;">A: ${item.a}</div>
+        <div style="font-size:0.82rem; color:#566573; margin:2px 0 6px 0;">${item.vi}</div>
+        <button class="audio-btn" onclick="speakText(\`${item.q} ${item.a}\`, 0.9)">🔊 Nghe hỏi & đáp</button>
+      </div>
+    </div>
+  `).join('');
+
+  document.getElementById('vocabGrid').innerHTML = SUBJECTS_DATA.map(item => `
+    <div class="vocab-card">
+      <div class="vocab-svg">${SVGS[item.word]}</div>
+      <div class="vocab-en">${item.word}</div>
+      <div class="vocab-ipa">${item.ipa}</div>
+      <div class="vocab-vi">${item.vi}</div>
+      <button class="audio-btn" onclick="speakText('${item.word}')">🔊 Nghe phát âm</button>
+    </div>
+  `).join('');
+
+  document.getElementById('daysStrip').innerHTML = DAYS_LIST.map(day => `
+    <button class="day-chip" onclick="speakText('on ${day}')">🔊 on ${day}</button>
+  `).join('');
+
+  document.getElementById('roomsGrid').innerHTML = ROOMS_DATA.map(item => `
+    <div class="vocab-card">
+      <div class="vocab-svg">${SVGS[item.word]}</div>
+      <div class="vocab-en">${item.word}</div>
+      <div class="vocab-ipa">${item.ipa}</div>
+      <div class="vocab-vi">${item.vi}</div>
+      <button class="audio-btn" onclick="speakText('${item.word}')">🔊 Nghe phát âm</button>
+    </div>
+  `).join('');
+
+  document.getElementById('activitiesGrid').innerHTML = ACTIVITIES_DATA.map(item => `
+    <div class="vocab-card">
+      <div class="vocab-svg">${SVGS[item.word]}</div>
+      <div class="vocab-en">${item.word}</div>
+      <div class="vocab-ipa">${item.ipa}</div>
+      <div class="vocab-vi">${item.vi}</div>
+      <button class="audio-btn" onclick="speakText('${item.word}')">🔊 Nghe phát âm</button>
+    </div>
+  `).join('');
+}
+
+// ==================== 6. PICTURE QUIZ (18 QUESTIONS) ====================
+const QUIZ_POOL = [
+  // Subjects & Schedule
+  { img: "Maths", q: "What's your favourite subject?", audio: "What's your favourite subject?", opts: ["My favourite subject is Maths.", "My favourite subject is History.", "I have Music today.", "Yes, I do."], ans: 0 },
+  { img: "Science", q: "What subject does she like?", audio: "What subject does she like?", opts: ["She like Science.", "She likes Science.", "She has Art.", "Yes, she does."], ans: 1 },
+  { img: "English", q: "When do you have English?", audio: "When do you have English?", opts: ["I have English on Mondays and Tuesdays.", "I like English.", "Yes, I do.", "It's English."], ans: 0 },
+  { img: "IT", q: "What subject does he have today?", audio: "What subject does he have today?", opts: ["He have IT today.", "He likes Geography.", "He has IT today.", "No, he doesn't."], ans: 2 },
+  // School Rooms
+  { img: "music room", q: "Where do you have Music?", audio: "Where do you have Music?", opts: ["In the music room.", "In the computer room.", "In the library.", "In the gym."], ans: 0 },
+  { img: "computer room", q: "Where does she have IT?", audio: "Where does she have IT?", opts: ["In the art room.", "In the computer room.", "In the playground.", "On Mondays."], ans: 1 },
+  { img: "art room", q: "Where do they have Art?", audio: "Where do they have Art?", opts: ["In the gym.", "In the library.", "In the art room.", "Yes, they do."], ans: 2 },
+  { img: "gym", q: "Where do you have PE?", audio: "Where do you have PE?", opts: ["In the gym.", "In the music room.", "In the library.", "I like PE."], ans: 0 },
+  // Activities & Reasons
+  { img: "sing songs", q: "Why do you like Music?", audio: "Why do you like Music?", opts: ["Because I like to sing songs.", "Because I like to draw pictures.", "Because I like to play sports.", "In the music room."], ans: 0 },
+  { img: "do experiments", q: "Why does he like Science?", audio: "Why does he like Science?", opts: ["Because he likes to read stories.", "Because he likes to do experiments.", "Because he likes to use computers.", "Yes, he does."], ans: 1 },
+  { img: "solve maths problems", q: "Why does she like Maths?", audio: "Why does she like Maths?", opts: ["Because she likes to solve maths problems.", "Because she likes to speak English.", "She has Maths today.", "No, she doesn't."], ans: 0 },
+  // Personal Questions
+  { img: "p_school", q: "What's the name of your school?", audio: "What's the name of your school?", opts: ["It's Quang Trung Primary School.", "I'm in Class 5A.", "I'm ten years old.", "My name is Mai."], ans: 0 },
+  { img: "p_hobby", q: "What's your hobby?", audio: "What's your hobby?", opts: ["My hobby is reading comic books.", "I'm fine, thank you.", "It's Maths.", "I have a dog."], ans: 0 },
+  { img: "p_can", q: "What can you do?", audio: "What can you do?", opts: ["I can swim and ride a bike.", "I'm ten years old.", "I'm in Class 5A.", "It's chicken."], ans: 0 },
+  { img: "p_pet", q: "What's your favourite animal?", audio: "What's your favourite animal?", opts: ["My favourite animal is a dog.", "My favourite drink is milk.", "I like Art.", "There are four people."], ans: 0 },
+  { img: "p_food", q: "What's your favourite food?", audio: "What's your favourite food?", opts: ["My favourite food is chicken.", "My favourite drink is orange juice.", "I can play football.", "I'm great, thanks."], ans: 0 },
+  { img: "p_drink", q: "What's your favourite drink?", audio: "What's your favourite drink?", opts: ["My favourite food is pizza.", "My favourite drink is orange juice.", "My hobby is singing.", "In the library."], ans: 1 },
+  { img: "p_family", q: "How many people are there in your family?", audio: "How many people are there in your family?", opts: ["There are four people in my family.", "My best friend is Lan.", "I'm nine years old.", "Yes, I do."], ans: 0 }
+];
+
+let currentQuiz = [];
+function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+function renderQuiz() {
+  currentQuiz = shuffle(QUIZ_POOL);
+  const container = document.getElementById('quizContainer');
+  document.getElementById('quizScoreBanner').style.display = 'none';
+  container.innerHTML = currentQuiz.map((item, idx) => `
+    <div class="quiz-item" id="qbox-${idx}">
+      <div class="quiz-header">
+        <div class="quiz-illus">${SVGS[item.img]}</div>
+        <div>
+          <div style="font-weight:700; font-size:1.05rem; color:var(--primary); margin-bottom:6px;">
+            Câu ${idx + 1}: ${item.q}
+          </div>
+          <button class="audio-btn" onclick="speakText(\`${item.audio}\`)">🔊 Nghe câu hỏi</button>
+        </div>
+      </div>
+      <div class="quiz-options">
+        ${item.opts.map((opt, oIdx) => `
+          <label class="opt-label" id="opt-${idx}-${oIdx}">
+            <input type="radio" name="q_${idx}" value="${oIdx}">
+            <span>${opt}</span>
+          </label>
+        `).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+function checkQuiz() {
+  let score = 0;
+  currentQuiz.forEach((item, idx) => {
+    const selected = document.querySelector(`input[name="q_${idx}"]:checked`);
+    item.opts.forEach((_, oIdx) => {
+      const lbl = document.getElementById(`opt-${idx}-${oIdx}`);
+      lbl.classList.remove('correct-ans', 'wrong-ans');
+      if (oIdx === item.ans) lbl.classList.add('correct-ans');
+    });
+    if (selected) {
+      const val = parseInt(selected.value);
+      if (val === item.ans) score++;
+      else document.getElementById(`opt-${idx}-${val}`).classList.add('wrong-ans');
+    }
+  });
+  const banner = document.getElementById('quizScoreBanner');
+  banner.style.display = 'block';
+  banner.style.background = score >= 14 ? 'var(--success-light)' : 'var(--accent-light)';
+  banner.style.color = score >= 14 ? 'var(--success)' : '#B9770E';
+  banner.innerHTML = `🎯 Kết quả của em: <strong>${score} / ${currentQuiz.length}</strong> câu đúng! ${score === currentQuiz.length ? 'Xuất sắc tuyệt đối! 🌟' : 'Kiểm tra lại các ô màu xanh lá để ghi nhớ đáp án đúng nhé!'}`;
+}
+
+// ==================== 7. WRITING PRACTICE (3A & 3B) ====================
+let currentWriteA = [];
+function renderWritingA() {
+  const poolA = [
+    ...SUBJECTS_DATA.slice(0, 5),
+    ...ROOMS_DATA.slice(0, 5),
+    ...ACTIVITIES_DATA.slice(0, 5)
+  ];
+  currentWriteA = shuffle(poolA).slice(0, 10);
+  document.getElementById('writeAScore').style.display = 'none';
+  document.getElementById('writeAContainer').innerHTML = currentWriteA.map((item, idx) => `
+    <div class="write-row">
+      <div class="write-img">${SVGS[item.word]}</div>
+      <div class="write-body">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <strong>Câu ${idx + 1}:</strong>
+          <button class="audio-btn" onclick="speakText('${item.word}')">🔊 Nghe từ</button>
+          <span style="color:#7F8C8D; font-size:0.9rem;">(Nghĩa: ${item.vi})</span>
+        </div>
+        <input type="text" class="write-input" id="wa-in-${idx}" placeholder="Gõ từ hoặc cụm từ tiếng Anh vào đây..." autocomplete="off">
+        <div class="feedback-text" id="wa-fb-${idx}"></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function checkWritingA() {
+  let score = 0;
+  currentWriteA.forEach((item, idx) => {
+    const inp = document.getElementById(`wa-in-${idx}`);
+    const fb = document.getElementById(`wa-fb-${idx}`);
+    const userVal = inp.value.trim().toLowerCase().replace(/\s+/g, ' ');
+    inp.classList.remove('is-correct', 'is-wrong');
+    if (userVal === item.word.toLowerCase()) {
+      score++;
+      inp.classList.add('is-correct');
+      fb.style.color = 'var(--success)';
+      fb.textContent = `✓ Chính xác! (${item.word})`;
+    } else {
+      inp.classList.add('is-wrong');
+      fb.style.color = 'var(--danger)';
+      fb.textContent = `✗ Chưa đúng. Đáp án đúng là: ${item.word}`;
+    }
+  });
+  const banner = document.getElementById('writeAScore');
+  banner.style.display = 'block';
+  banner.style.background = 'var(--primary-light)';
+  banner.style.color = 'var(--primary)';
+  banner.innerHTML = `✍️ Phần 3A: Em viết đúng <strong>${score} / ${currentWriteA.length}</strong> từ vựng!`;
+}
+
+const WRITE_B_DATA = [
+  { img: "Maths", prompt: "What's your favourite subject? → (My favourite subject / Maths)", answers: ["my favourite subject is maths.", "it's maths.", "it is maths."] },
+  { img: "Science", prompt: "What subject does she like? → (She / Science)", answers: ["she likes science."] },
+  { img: "English", prompt: "When does he have English? → (He / Mondays and Tuesdays)", answers: ["he has english on mondays and tuesdays."] },
+  { img: "computer room", prompt: "Where do you have IT? → (In the computer room.)", answers: ["in the computer room.", "i have it in the computer room."] },
+  { img: "sing songs", prompt: "Why do you like Music? → (Because I like to sing songs.)", answers: ["because i like to sing songs.", "because i like singing songs."] },
+  { img: "p_school", prompt: "What's the name of your school? → (Trường Quang Trung: It's Quang Trung Primary School.)", answers: ["it's quang trung primary school.", "it is quang trung primary school."] },
+  { img: "p_can", prompt: "What can you do? → (Bơi: I can swim.)", answers: ["i can swim."] },
+  { img: "p_pet", prompt: "What's your favourite animal? → (Con chó: My favourite animal is a dog.)", answers: ["my favourite animal is a dog.", "it's a dog.", "i like dogs."] },
+  { img: "p_food", prompt: "What's your favourite food? → (Thịt gà: My favourite food is chicken.)", answers: ["my favourite food is chicken.", "it's chicken."] },
+  { img: "p_family", prompt: "How many people are there in your family? → (4 người: There are four people in my family.)", answers: ["there are four people in my family.", "there are 4 people in my family."] }
+];
+
+function renderWritingB() {
+  document.getElementById('writeBContainer').innerHTML = WRITE_B_DATA.map((item, idx) => `
+    <div class="write-row">
+      <div class="write-img">${SVGS[item.img]}</div>
+      <div class="write-body">
+        <div><strong>Câu ${idx + 1}:</strong> <span style="color:var(--primary); font-weight:600;">${item.prompt}</span></div>
+        <input type="text" class="write-input" id="wb-in-${idx}" placeholder="Nhập câu trả lời hoàn chỉnh..." autocomplete="off">
+        <div class="feedback-text" id="wb-fb-${idx}"></div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function normalizeSentence(s) {
+  return s.trim().toLowerCase().replace(/’/g, "'").replace(/\s+/g, ' ');
+}
+
+function checkWritingB() {
+  let score = 0;
+  WRITE_B_DATA.forEach((item, idx) => {
+    const inp = document.getElementById(`wb-in-${idx}`);
+    const fb = document.getElementById(`wb-fb-${idx}`);
+    const userVal = normalizeSentence(inp.value);
+    const valid = item.answers.some(a => normalizeSentence(a) === userVal);
+    inp.classList.remove('is-correct', 'is-wrong');
+    if (valid) {
+      score++;
+      inp.classList.add('is-correct');
+      fb.style.color = 'var(--success)';
+      fb.textContent = '✓ Tuyệt vời! Câu viết chuẩn ngữ pháp.';
+    } else {
+      inp.classList.add('is-wrong');
+      fb.style.color = 'var(--danger)';
+      const raw = item.answers[0];
+      const formatted = raw.charAt(0).toUpperCase() + raw.slice(1)
+        .replace(/maths/g, 'Maths').replace(/science/g, 'Science')
+        .replace(/english/g, 'English').replace(/mondays/g, 'Mondays')
+        .replace(/tuesdays/g, 'Tuesdays').replace(/music/g, 'Music')
+        .replace(/quang trung primary school/g, 'Quang Trung Primary School');
+      fb.textContent = `✗ Đáp án mẫu: ${formatted}`;
+    }
+  });
+  const banner = document.getElementById('writeBScore');
+  banner.style.display = 'block';
+  banner.style.background = 'var(--primary-light)';
+  banner.style.color = 'var(--primary)';
+  banner.innerHTML = `📝 Phần 3B: Em viết đúng <strong>${score} / ${WRITE_B_DATA.length}</strong> câu!`;
+}
+
+// ==================== 8. SPEAKING PRACTICE & PRESENTATION ====================
+const SPEAKING_SENTENCES = [
+  { label: "Mẫu 1 – Tên, Tuổi, Lớp & Trường Quang Trung", text: "Hello! My name is Linh and I'm ten years old. I'm in Class 5A at Quang Trung Primary School." },
+  { label: "Mẫu 2 – Sở thích & Khả năng (Hobby & Can)", text: "My hobby is reading books. I can swim and ride a bike." },
+  { label: "Mẫu 3 – Con vật, Đồ ăn & Đồ uống yêu thích", text: "My favourite animal is a dog. My favourite food is chicken and my favourite drink is orange juice." },
+  { label: "Mẫu 4 – Gia đình & Bạn bè (Family & Friends)", text: "There are four people in my family. My best friend is Nam. He is very friendly." },
+  { label: "Mẫu 5 – Môn học & Lý do yêu thích (Subjects & Reasons)", text: "What's your favourite subject? My favourite subject is Music because I like to sing songs." },
+  { label: "Mẫu 6 – Phòng học chức năng & Lịch học (Rooms & When)", text: "Where do you have IT? In the computer room. When do you have English? On Mondays and Tuesdays." }
+];
+
+const hasSpeechRec = !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+const isSecureContextForMic = window.isSecureContext || location.protocol === 'https:' || location.hostname === 'localhost';
+
+function renderSpeaking() {
+  const notice = document.getElementById('micNoticeBanner');
+  if (hasSpeechRec && isSecureContextForMic) {
+    notice.innerHTML = '✅ <strong>Thiết bị hỗ trợ Micro:</strong> Em có thể bấm nút <strong>🎙️ Thu âm chấm điểm</strong>, hoặc dùng chế độ <strong>🔁 Luyện đọc theo nhịp</strong>.';
+  } else {
+    notice.innerHTML = '💡 <strong>Chế độ Luyện nói không cần Micro đang bật:</strong> Em hãy dùng nút <strong>🔁 Luyện đọc theo nhịp (Không cần mic)</strong>, luyện phản xạ <strong>Phần 4B</strong> và thuyết trình <strong>Phần 4C</strong> mà không cần micro nhé!';
+  }
+
+  document.getElementById('speakingList').innerHTML = SPEAKING_SENTENCES.map((item, idx) => `
+    <div class="speak-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+        <span style="font-size:0.85rem; font-weight:700; color:var(--secondary); text-transform:uppercase;">${item.label}</span>
+        <span id="spoken-badge-${idx}" style="font-size:0.85rem; font-weight:700; color:var(--success); display:none;">✅ Đã luyện đọc</span>
+      </div>
+      <div style="font-size:1.06rem; font-weight:700; color:var(--primary); margin:6px 0 10px 0;">"${item.text}"</div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="audio-btn" onclick="speakText(\`${item.text}\`, 0.92)">🔊 Nghe mẫu</button>
+        <button class="audio-btn" style="background:#FEF9E7; border-color:#F39C12; color:#B9770E;" onclick="speakText(\`${item.text}\`, 0.72)">🐢 Nghe chậm</button>
+        <button class="btn btn-primary btn-sm" onclick="shadowPractice(${idx}, \`${item.text}\`)">🔁 Luyện đọc theo nhịp (Không cần mic)</button>
+        <button class="btn btn-warning btn-sm" onclick="startSpeechRecognition(${idx}, \`${item.text}\`)">🎙️ Thu âm chấm điểm</button>
+      </div>
+      <div class="mic-status" id="mic-res-${idx}" style="display:none;"></div>
+    </div>
+  `).join('');
+
+  const favSelect = document.getElementById('favSubjSelect');
+  favSelect.innerHTML = SUBJECTS_DATA.map(v => `<option value="${v.word}">${v.word}</option>`).join('');
+
+  const defaultToday = ["Maths", "English", "IT"];
+  document.getElementById('speechCheckboxes').innerHTML = SUBJECTS_DATA.map(v => `
+    <label class="chk-item">
+      <input type="checkbox" value="${v.word}" ${defaultToday.includes(v.word) ? 'checked' : ''} onchange="updateSpeechScript()">
+      <span>${v.word}</span>
+    </label>
+  `).join('');
+  updateSpeechScript();
+  nextRoleplayPrompt();
+}
+
+function shadowPractice(idx, text) {
+  const statusEl = document.getElementById(`mic-res-${idx}`);
+  statusEl.style.display = 'inline-block';
+  statusEl.style.background = '#EBF5FB';
+  statusEl.style.color = '#1B4F72';
+  statusEl.innerHTML = '🔊 <strong>Bước 1:</strong> Đang đọc mẫu... Em hãy lắng nghe thật kỹ ngữ điệu nhé!';
+  speakText(text, 0.88);
+  setTimeout(() => {
+    statusEl.style.background = '#FEF5E7';
+    statusEl.style.color = '#B9770E';
+    statusEl.innerHTML = '🗣️ <strong>Bước 2 (Đến lượt em):</strong> Hãy đọc to câu trên 2 lần! <button class="btn btn-success btn-sm" style="margin-left:8px;" onclick="markSpokenDone(' + idx + ')">✓ Em đã đọc xong</button>';
+  }, 3400);
+}
+
+function markSpokenDone(idx) {
+  document.getElementById(`spoken-badge-${idx}`).style.display = 'inline-block';
+  const statusEl = document.getElementById(`mic-res-${idx}`);
+  statusEl.style.background = '#EAFAF1';
+  statusEl.style.color = '#1E8449';
+  statusEl.innerHTML = '🌟 Tuyệt vời! Em đã hoàn thành luyện nói mẫu câu này.';
+}
+
+const ROLEPLAY_SCENARIOS = [
+  { img: "p_school", q: "What's the name of your school?", ans: "It's Quang Trung Primary School." },
+  { img: "p_hobby", q: "What's your hobby?", ans: "My hobby is reading comic books." },
+  { img: "p_can", q: "What can you do?", ans: "I can swim and ride a bike." },
+  { img: "p_pet", q: "What's your favourite animal?", ans: "My favourite animal is a dog." },
+  { img: "p_food", q: "What's your favourite food and drink?", ans: "My favourite food is chicken and my favourite drink is orange juice." },
+  { img: "p_family", q: "How many people are there in your family?", ans: "There are four people in my family." },
+  { img: "music room", q: "Where do you have Music?", ans: "In the music room." },
+  { img: "computer room", q: "Where does she have IT?", ans: "In the computer room." },
+  { img: "sing songs", q: "Why do you like Music?", ans: "Because I like to sing songs." },
+  { img: "do experiments", q: "Why does he like Science?", ans: "Because he likes to do experiments." }
+];
+
+let currentRp = null;
+function nextRoleplayPrompt() {
+  currentRp = ROLEPLAY_SCENARIOS[Math.floor(Math.random() * ROLEPLAY_SCENARIOS.length)];
+  document.getElementById('rpSvg').innerHTML = SVGS[currentRp.img];
+  document.getElementById('rpQuestion').textContent = currentRp.q;
+  document.getElementById('rpListenQBtn').onclick = () => speakText(currentRp.q);
+  const ansBox = document.getElementById('rpAnswerBox');
+  ansBox.style.display = 'none';
+  ansBox.innerHTML = '';
+  speakText(currentRp.q);
+}
+
+function revealRoleplayAnswer() {
+  if (!currentRp) return;
+  const ansBox = document.getElementById('rpAnswerBox');
+  ansBox.style.display = 'block';
+  ansBox.innerHTML = `✅ Câu trả lời chuẩn: "${currentRp.ans}" <button class="audio-btn" style="margin-left:8px;" onclick="speakText(\`${currentRp.ans}\`)">🔊 Nghe lại</button>`;
+  speakText(currentRp.ans);
+}
+
+function updateSpeechScript() {
+  const name = document.getElementById('pNameIn').value.trim() || "Lan";
+  const age = document.getElementById('pAgeIn').value.trim() || "ten";
+  const cls = document.getElementById('pClassIn').value.trim() || "5A";
+  const hobby = document.getElementById('pHobbyIn').value.trim() || "reading books";
+  const canDo = document.getElementById('pCanIn').value.trim() || "swim and sing";
+  const pet = document.getElementById('pPetIn').value.trim() || "dogs and cats";
+  const foodDrink = document.getElementById('pFoodIn').value.trim() || "chicken and orange juice";
+  const favSubj = document.getElementById('favSubjSelect').value || "Maths";
+  const checked = Array.from(document.querySelectorAll('#speechCheckboxes input:checked')).map(c => c.value);
+  let todayText = "Maths and English";
+  if (checked.length === 1) todayText = checked[0];
+  else if (checked.length > 1) {
+    const last = checked.pop();
+    todayText = checked.join(", ") + " and " + last;
+  }
+
+  const sentences = [
+    `Hello everyone! My name is ${name} and I'm ${age} years old. I'm in Class ${cls} at Quang Trung Primary School.`,
+    `My hobby is ${hobby}. I can ${canDo}.`,
+    `I like ${pet}, and my favourite food and drink are ${foodDrink}.`,
+    `My favourite subject is ${favSubj}. Today I have ${todayText} at school. Thank you for listening!`
+  ];
+  document.getElementById('generatedSpeech').textContent = sentences.join(" ");
+  document.getElementById('sentenceBySentenceBox').innerHTML = sentences.map((s, i) => `
+    <div style="display:flex; align-items:center; justify-content:space-between; background:white; padding:6px 10px; border-radius:6px; border:1px solid #FDEBD0; gap:8px; flex-wrap:wrap;">
+      <span style="font-size:0.92rem;"><strong>Đoạn ${i + 1}:</strong> ${s}</span>
+      <button class="audio-btn" onclick="speakText(\`${s}\`, 0.88)">🔊 Nghe đoạn ${i + 1}</button>
+    </div>
+  `).join('');
+}
+
+function speakGeneratedPresentation() {
+  speakText(document.getElementById('generatedSpeech').textContent, 0.9);
+}
+
+function speakGeneratedPresentationSlow() {
+  speakText(document.getElementById('generatedSpeech').textContent, 0.72);
+}
+
+function startSpeechRecognition(idx, targetText) {
+  const statusEl = document.getElementById(`mic-res-${idx}`);
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition || !isSecureContextForMic) {
+    statusEl.style.display = 'inline-block';
+    statusEl.style.background = '#FDEDEC';
+    statusEl.style.color = '#922B21';
+    statusEl.innerHTML = '⚠️ Trình duyệt hiện tại chưa bật được Micro. Em hãy bấm nút <strong>🔁 Luyện đọc theo nhịp (Không cần mic)</strong> bên cạnh nhé!';
+    return;
+  }
+  const recognition = new SpeechRecognition();
+  recognition.lang = 'en-US';
+  statusEl.style.display = 'inline-block';
+  statusEl.style.background = '#FEF5E7';
+  statusEl.style.color = '#B9770E';
+  statusEl.innerHTML = '🎙️ Đang nghe... Em hãy đọc to câu tiếng Anh trên nhé!';
+
+  recognition.onresult = (event) => {
+    const spoken = event.results[0][0].transcript;
+    const cleanSpoken = spoken.toLowerCase().replace(/[^a-z0-9\s]/g, '');
+    const cleanTarget = targetText.toLowerCase().replace(/[^a-z0-9\s]/g, '');
+    const targetWords = cleanTarget.split(' ');
+    const matched = targetWords.filter(w => cleanSpoken.includes(w)).length;
+    const pct = Math.round((matched / targetWords.length) * 100);
+    statusEl.style.background = pct >= 70 ? '#EAFAF1' : '#FEF5E7';
+    statusEl.style.color = pct >= 70 ? '#1E8449' : '#B9770E';
+    statusEl.innerHTML = `🗣️ Em vừa đọc: "<strong>${spoken}</strong>" — Độ chính xác: <strong>${pct}%</strong> ${pct >= 75 ? '🌟 Rất tốt!' : '💪 Thử đọc lại rõ hơn nhé!'}`;
+    if (pct >= 70) document.getElementById(`spoken-badge-${idx}`).style.display = 'inline-block';
+  };
+  recognition.onerror = () => {
+    statusEl.style.background = '#FDEDEC';
+    statusEl.style.color = '#922B21';
+    statusEl.innerHTML = '⚠️ Không nhận được Micro. Em hãy dùng nút <strong>🔁 Luyện đọc theo nhịp</strong> bên cạnh nhé!';
+  };
+  recognition.start();
+}
+
+function recordPresentation() {
+  const statusEl = document.getElementById('presMicStatus');
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRecognition || !isSecureContextForMic) {
+    statusEl.style.display = 'inline-block';
+    statusEl.innerHTML = '💡 Micro chưa bật trên trình duyệt này. Em hãy bấm <strong>🔊 Nghe đoạn 1 → 4</strong> ở trên để luyện đọc từng phần nhé!';
+    return;
+  }
+  const recognition = new SpeechRecognition();
+  recognition.lang = 'en-US';
+  statusEl.style.display = 'inline-block';
+  statusEl.innerHTML = '🎙️ Đang ghi âm bài thuyết trình... Em hãy đọc tự tin cả đoạn văn nhé!';
+  recognition.onresult = (event) => {
+    const spoken = event.results[0][0].transcript;
+    statusEl.innerHTML = `👏 Tuyệt vời! Máy nghe được bài nói của em: "<strong>${spoken}</strong>"`;
+  };
+  recognition.onerror = () => {
+    statusEl.innerHTML = '💡 Không nhận được tín hiệu Micro. Em hãy luyện đọc theo từng đoạn 1 → 4 ở trên nhé!';
+  };
+  recognition.start();
+}
+
+// ==================== 9. STREAK CHALLENGE GAME (RICH QUESTION BANK) ====================
+const GAME_POOL = [
+  // Personal Questions (12 topics)
+  { img: "p_school", q: "What's the name of your school?", audio: "What's the name of your school?", correct: "It's Quang Trung Primary School.", opts: ["It's Quang Trung Primary School.", "I'm in Class 5A.", "I'm ten years old.", "My name is Linh."] },
+  { img: "p_hobby", q: "What's your hobby?", audio: "What's your hobby?", correct: "My hobby is reading books.", opts: ["My hobby is reading books.", "I can swim.", "It's chicken.", "There are four people."] },
+  { img: "p_can", q: "What can you do?", audio: "What can you do?", correct: "I can swim and ride a bike.", opts: ["I can swim and ride a bike.", "My favourite animal is a dog.", "I'm fine, thank you.", "On Mondays."] },
+  { img: "p_pet", q: "What's your favourite animal?", audio: "What's your favourite animal?", correct: "My favourite animal is a dog.", opts: ["My favourite animal is a dog.", "My favourite food is pizza.", "In the library.", "Yes, I do."] },
+  { img: "p_food", q: "What's your favourite food?", audio: "What's your favourite food?", correct: "My favourite food is chicken.", opts: ["My favourite food is chicken.", "My favourite drink is milk.", "I like Maths.", "My best friend is Nam."] },
+  { img: "p_drink", q: "What's your favourite drink?", audio: "What's your favourite drink?", correct: "My favourite drink is orange juice.", opts: ["My favourite drink is orange juice.", "My favourite food is beef.", "I'm in Class 5B.", "She likes Art."] },
+  { img: "p_family", q: "How many people are there in your family?", audio: "How many people are there in your family?", correct: "There are four people in my family.", opts: ["There are four people in my family.", "My best friend is Hoa.", "I'm ten years old.", "No, I don't."] },
+  { img: "p_friend", q: "Who is your best friend?", audio: "Who is your best friend?", correct: "My best friend is Nam.", opts: ["My best friend is Nam.", "It's Quang Trung Primary School.", "I can play football.", "It's Science."] },
+
+  // School Rooms
+  { img: "music room", q: "Where do you have Music?", audio: "Where do you have Music?", correct: "In the music room.", opts: ["In the music room.", "In the computer room.", "In the gym.", "In the library."] },
+  { img: "computer room", q: "Where does he have IT?", audio: "Where does he have IT?", correct: "In the computer room.", opts: ["In the computer room.", "In the art room.", "In the playground.", "On Fridays."] },
+  { img: "art room", q: "Where does she have Art?", audio: "Where does she have Art?", correct: "In the art room.", opts: ["In the art room.", "In the music room.", "In the gym.", "Yes, she does."] },
+  { img: "gym", q: "Where do they have PE?", audio: "Where do they have PE?", correct: "In the gym.", opts: ["In the gym.", "In the computer room.", "In the library.", "They have Maths."] },
+
+  // Activities & Reasons
+  { img: "sing songs", q: "Why do you like Music?", audio: "Why do you like Music?", correct: "Because I like to sing songs.", opts: ["Because I like to sing songs.", "Because I like to do experiments.", "Because I like to play sports.", "In the music room."] },
+  { img: "draw pictures", q: "Why does she like Art?", audio: "Why does she like Art?", correct: "Because she likes to draw pictures.", opts: ["Because she likes to draw pictures.", "Because she likes to solve maths problems.", "She has Art today.", "No, she doesn't."] },
+  { img: "do experiments", q: "Why does he like Science?", audio: "Why does he like Science?", correct: "Because he likes to do experiments.", opts: ["Because he likes to do experiments.", "Because he likes to read stories.", "He likes History.", "Yes, he does."] },
+  { img: "use computers", q: "Why do you like IT?", audio: "Why do you like IT?", correct: "Because I like to use computers.", opts: ["Because I like to use computers.", "Because I like to sing songs.", "In the art room.", "I'm ten."] },
+
+  // Subjects & Days
+  { img: "Maths", q: "What subject does she like?", audio: "What subject does she like?", correct: "She likes Maths.", opts: ["She likes Maths.", "She like Maths.", "She have Maths.", "Yes, she does."] },
+  { img: "English", q: "When does he have English?", audio: "When does he have English?", correct: "He has English on Mondays and Tuesdays.", opts: ["He has English on Mondays and Tuesdays.", "He have English on Mondays.", "In the library.", "My favourite subject is English."] }
+];
+
+let curStreak = 0;
+let bestStreak = 0;
+let totalRight = 0;
+let currentArenaQ = null;
+let arenaLocked = false;
+
+function generateArenaQuestion() {
+  arenaLocked = false;
+  document.getElementById('arenaFeedback').textContent = '';
+  const item = GAME_POOL[Math.floor(Math.random() * GAME_POOL.length)];
+  currentArenaQ = {
+    prompt: item.q,
+    audio: item.audio,
+    correctText: item.correct,
+    choices: shuffle(item.opts)
+  };
+  document.getElementById('arenaSvg').innerHTML = SVGS[item.img];
+  document.getElementById('arenaPrompt').textContent = currentArenaQ.prompt;
+  document.getElementById('arenaAudioBtn').onclick = () => speakText(currentArenaQ.audio);
+  document.getElementById('arenaChoices').innerHTML = currentArenaQ.choices.map((ch, idx) => `
+    <button class="arena-choice" id="ach-${idx}" onclick="handleArenaChoice(${idx})">${ch}</button>
+  `).join('');
+}
+
+function handleArenaChoice(idx) {
+  if (arenaLocked) return;
+  arenaLocked = true;
+  const chosen = currentArenaQ.choices[idx];
+  const btn = document.getElementById(`ach-${idx}`);
+  const fb = document.getElementById('arenaFeedback');
+
+  if (chosen === currentArenaQ.correctText) {
+    curStreak++;
+    totalRight++;
+    if (curStreak > bestStreak) bestStreak = curStreak;
+    btn.style.background = 'var(--success)';
+    btn.style.borderColor = 'var(--success)';
+    btn.style.color = 'white';
+    fb.style.color = 'var(--success)';
+    fb.textContent = `🔥 Tuyệt vời! Chuỗi ${curStreak} câu đúng liên tiếp!`;
+    speakText(currentArenaQ.correctText);
+  } else {
+    curStreak = 0;
+    btn.style.background = 'var(--danger)';
+    btn.style.borderColor = 'var(--danger)';
+    btn.style.color = 'white';
+    currentArenaQ.choices.forEach((c, i) => {
+      if (c === currentArenaQ.correctText) {
+        const rightBtn = document.getElementById(`ach-${i}`);
+        rightBtn.style.background = 'var(--success)';
+        rightBtn.style.borderColor = 'var(--success)';
+        rightBtn.style.color = 'white';
+      }
+    });
+    fb.style.color = 'var(--danger)';
+    fb.textContent = `💥 Tiếc quá! Chuỗi bị đứt rồi. Đáp án đúng là: "${currentArenaQ.correctText}"`;
+  }
+
+  document.getElementById('curStreak').textContent = `${curStreak} 🔥`;
+  document.getElementById('bestStreak').textContent = `${bestStreak} 🏆`;
+  document.getElementById('totalRight').textContent = totalRight;
+
+  const badge = document.getElementById('streakBadge');
+  if (curStreak >= 15) badge.textContent = "👑 HUYỀN THOẠI TIẾNG ANH QUANG TRUNG (15+ CHUỖI)!";
+  else if (curStreak >= 10) badge.textContent = "🌟 SIÊU CAO THỦ (10+ CHUỖI)!";
+  else if (curStreak >= 5) badge.textContent = "🚀 ĐANG RẤT BÙNG NỔ (5+ CHUỖI)!";
+  else if (curStreak >= 3) badge.textContent = "⚡ PHONG ĐỘ TUYỆT VỜI (3+ CHUỖI)!";
+  else badge.textContent = "Cố gắng đạt chuỗi 5, 10 và 15 câu liên tiếp nhé!";
+
+  setTimeout(generateArenaQuestion, 1750);
+}
+
+// ==================== INITIALIZE ALL ====================
+window.onload = () => {
+  renderAllLists();
+  renderQuiz();
+  renderWritingA();
+  renderWritingB();
+  renderSpeaking();
+  generateArenaQuestion();
+};
+</script>
+</body>
+</html>
